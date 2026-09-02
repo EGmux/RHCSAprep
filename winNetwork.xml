@@ -1,0 +1,4 @@
+<network>
+    <name>Windows AD Network</name>
+    <bridge name="ADbridge"
+</network>		
