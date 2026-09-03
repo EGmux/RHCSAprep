@@ -1,6 +1,0 @@
-<network>
-    <name>Windows AD Network</name>
-    <bridge name="ADbridge" zone="AD"/>
-    <domain name="infra.internal"/>
-    <forward mode='route'
-</network>		
