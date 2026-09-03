@@ -7,7 +7,9 @@
   </dns>
   <ip address="192.169.1.1" netmask="255.255.255.0">
     <dhcp>
-      <range start="192.169.1.11" end="192.169.1.11"/>
+      <range start="192.169.1.2" end="192.169.1.254"/>
+      <host mac="52:54:00:6b:3c:58" name="main_vm" ip="192.169.1.11"/>
+      <host mac="52:54:00:6b:3c:59" name="helper_vm" ip="192.169.1.12"/>
     </dhcp>
   </ip>
 </network>
