@@ -1,0 +1,13 @@
+<network>
+  <name>rhcsa_net</name>
+  <bridge name="virbr1"/>
+  <forward mode="nat"/>
+  <dns>
+   <forwarder addr="8.8.8.8"/>
+  </dns>
+  <ip address="192.169.1.1" netmask="255.255.255.0">
+    <dhcp>
+      <range start="192.169.1.11" end="192.169.1.11"/>
+    </dhcp>
+  </ip>
+</network>
