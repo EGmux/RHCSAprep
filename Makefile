@@ -17,6 +17,12 @@ clean: destroy undefine
 init:
 	$(foreach script,$(SCRIPTS),(bash $(script) || true;) &)
 
+main-full: clean
+	./vmmain.sh 
+
+make-full: clean
+	./vmhelper.sh 
+
 main:
 	virsh -c qemu:///system destroy ServerA ; virsh -c qemu:///system start ServerA ; virt-viewer --connect qemu:///system ServerA
 
@@ -30,6 +36,8 @@ help:
 	@echo "  undefine  - Undefine the virtual machines"
 	@echo "  start     - Start the virtual machines"
 	@echo "  clean     - Destroy and undefine the virtual machines"
-	@echo "  main      - Run the main script (vmmain.sh)"
-	@echo "  helper    - Run the helper script (vmhelper.sh)"
+	@echo "  main      - Start one virtual machine (ServerA) and open virt-viewer"
+	@echo "  helper    - Start one virtual machine (ServerB) and open virt-viewer"
 	@echo "  init      - Run all scripts (vmmain.sh and vmhelper.sh)"
+	@echo "  main-full - Clean and run vmmain.sh"
+	@echo "  helper-full - Clean and run vmhelper.sh"
