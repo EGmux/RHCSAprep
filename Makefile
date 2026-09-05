@@ -29,6 +29,13 @@ main:
 helper:
 	virsh -c qemu:///system destroy ServerB ; virsh -c qemu:///system start ServerB ; virt-viewer --connect qemu:///system ServerB
 
+snapshots-create:
+	$(foreach vm,$(VM_NAME),(virsh -c qemu:///system snapshot-create $(vm) || true;) &)
+
+snapshots-restore:
+	$(foreach vm,$(VM_NAME),(virsh -c qemu:///system snapshot-restore $(vm) || true;) &)
+
+
 help:
 	@echo "Usage: make [target]"
 	@echo "Targets:"
@@ -41,3 +48,5 @@ help:
 	@echo "  init      - Run all scripts (vmmain.sh and vmhelper.sh)"
 	@echo "  main-full - Clean and run vmmain.sh"
 	@echo "  helper-full - Clean and run vmhelper.sh"
+	@echo "  snapshots-create - Create snapshots for all virtual machines"
+	@echo "  snapshots-restore - Restore snapshots for all virtual machines"
